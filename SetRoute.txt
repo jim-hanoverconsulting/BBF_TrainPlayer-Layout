@@ -1,0 +1,21 @@
+** SetRoute takes a string of text in the format "156 0,153 1,143 0,124 1"
+** The space is used to separate each switch number from its required position,and comma is used to separate the switches.
+** Example Call: CALL setroute "156 0,153 1,143 0,124 1"        ** Note that the string must be enclosed in quotes.
+** The Script then throws all the switches to the required position in quick succession.
+** ______________________
+   local route,token,switch,position
+   let route = %1
+   while (1 = 1)
+      let token = $string(@route,NextToken,",")
+      if (token = EOL);break;endif
+      let switch = $string(@token,nexttoken," ")
+      let position = $string(@token,nexttoken," ")
+      if position = " "
+           call $msgbox(ERROR in switch position statement @switch)
+      endif
+      throw @switch @position 
+   endwhile
+   // Route set thru switches %1
+** ______________________
+** End of Script SetRoute
+** Richard Fletcher,October 2014

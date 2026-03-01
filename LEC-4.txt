@@ -1,0 +1,25 @@
+TRAIN $x_train
+ECHO $rrclock $x_train has arrived at Georgetown Station
+CALL BBF_PASSENGERSTOP 2
+ECHO $rrclock $x_train is departing Georgetown Station
+SPEED @PMAX
+THROW 1179 0 
+AT 306
+* Crossover SX3_X
+THROW 277 0
+THROW 276 0
+THROW 275 0
+THROW 466 0
+* Next is the 7866 merger and double_crossover DX2
+AT 274 
+SPEED @PSLO
+THROW 1270 0
+THROW 1273 0
+THROW 549 1
+* this is RHT crossover for westbound freight
+AT 549
+* these are the long freight yard leads and dbl_crossover
+THROW 129 1
+THROW 1318 1
+THROW 1319 1
+SPEED @PMED

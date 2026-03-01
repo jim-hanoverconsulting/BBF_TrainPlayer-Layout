@@ -1,0 +1,24 @@
+** ChangeCabs is for use with twin cab engines that have reached the furthest point of their run.
+** It should be invoked from a Junction Action after the engine has uncoupled and run forward beyond the run round switch.
+** It is assumed that if the driver has changed cabs the the train will then travel Forward returning to "from whence it came".
+** For changing the forward direction of the "scripted trainThe syntax for the call is CALL ChangeCabs  ** with no arguments.
+** An optional argument of trainname is allowed to change the forward cab position of a different train: CALL ChangeCabs trainname
+** This Script will have no effect if the engine is attached to any cars.
+**_____________________
+   local t,c
+   if ($x_train(@t,ncars) = 1)
+      if (%1 <> ")
+         let t = %1
+      else
+         let t = $x_train
+      endif
+      let c = $x_train(@t,car 0)
+      CALL $x_train(@t,flip)
+      // $rrclock $x_train $rrclock _ Engine @t forward direction changed for return journey.
+   else
+      // $rrclock $x_train Train must be a light engine before you can change cabs for the return trip. 
+   endif
+** __________________________
+** End of Script ChangeCabs
+** Richard Fletcher,October 2014
+   

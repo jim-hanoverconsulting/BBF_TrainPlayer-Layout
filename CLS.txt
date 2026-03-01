@@ -1,0 +1,7 @@
+** CLS is a Script to clear the Schedule Window of all existing text before //ing a new report.
+** As this is stored in the Script root folder a call command is not required. 
+** Just enter CLS as a line in your script immediately before your // statements.
+
+"schedule window popup" "clear all"
+//
+** Null // statement added to prevent calling script from skipping the next // statement.  RF210920

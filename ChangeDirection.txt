@@ -1,0 +1,10 @@
+** ChangeDirection is a Script which changes the direction of travel of the train owning the script,F to R,or R to F
+** This is useful in scripts used for switching movements where it may not always be known which direction the engine is facing.
+**
+** The script requires no arguments and is invoked with the command: CALL ChangeDirection
+** Any other commands such as the speed setting should be included in the calling script.
+** ___________________
+   let $x_train($x_train,direction) = "T"
+** ___________________
+** End of Script ChangeDirection
+** Richard Fletcher,October 2014

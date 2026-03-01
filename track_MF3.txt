@@ -1,0 +1,12 @@
+LET cars = $capac("MF3",Occ)
+// if the TRACK_MF is occupied,set the switches for access
+IF (@cars > 0)
+  R @FMED
+  AT 94
+  CALL Setroute "1570 0,1588 0"
+  AT 376
+  R @CUP
+  ON COUPLE
+  F @FMED
+  AT 334
+ENDIF

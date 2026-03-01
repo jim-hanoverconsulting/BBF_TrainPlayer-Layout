@@ -1,0 +1,51 @@
+TRAIN HF1
+SET HF1ACTIVE 1
+ECHO $rrclock Starting HF1_SrvToStaging: HF1 is active.
+IF (@TrainFound <> 1)
+    ECHO $rrclock HF1 has no trains in Staging Yard.
+ELSE
+  TRAIN HF1  
+  REVERSE
+  SPEED @FMED
+  THROW 1181 1
+  THROW 1018 1
+  THROW 76 0
+  THROW 717 3
+  THROW 691 1
+  
+  AT 203
+  TRAIN HF1
+  SET AUTOFOLLOW ON  
+  THROW 5331 0
+  SPEED @FMED
+  AT 311
+  THROW 1271 0
+  THROW 1268 0
+
+  AT 173
+  IF (@TrackName = "Stage1")
+    SET HF1ST 1
+    AT 438
+    REVERSE
+    SPEED @CUP
+    ON COUPLE
+  elseif (@TrackName = "Stage2")
+    SET HF1ST 2
+    AT 506
+    REVERSE
+    SPEED @CUP
+    ON COUPLE
+  elseif (@TrackName = "Stage3")
+    SET HF1ST 1
+    AT 575
+    REVERSE
+    SPEED @CUP
+    ON COUPLE
+  elseif (@TrackName = "Stage4")
+    SET HF1ST 2
+    AT 574
+    REVERSE
+    SPEED @CUP
+    ON COUPLE
+  ENDIF
+ENDIF

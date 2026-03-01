@@ -1,0 +1,32 @@
+TRAIN ISL
+reverse
+speed @FMED
+throw 78 1
+throw 400 1
+throw 178 0
+throw 318 0
+throw 323 0
+* take the cross over to CPL Track 1
+throw 297 0
+throw 689 1
+TRAIN ISL
+AT 601
+speed @FSLO
+AT 534
+STOP 
+ON STOP
+CALL BBF_MaxTrain 7
+TRAIN ISL
+FORWARD
+SPEED @FMED
+AT 544
+STOP 
+ON STOP
+throw 297 1
+Reverse 
+speed @FMED
+AT 507
+TRAIN ISL
+STOP
+ON STOP
+CALL BBF_DropAllCars 2

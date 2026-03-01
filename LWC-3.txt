@@ -1,0 +1,13 @@
+TRAIN $x_train
+ * Milton Station
+ CALL BBF_PASSENGERSTOP 2
+ ECHO $rrclock $x_train has departed Milton Station
+ SPEED @PMAX
+ AT 270
+ SPEED @PMED
+ AT 965
+ SPEED @PSLO
+ AT 998
+ STOP
+ ON STOP
+ ECHO $rrclock $x_train has arrived at Brampton Station

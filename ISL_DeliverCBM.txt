@@ -1,0 +1,34 @@
+ECHO SCRIPT: ISL_DeliverCBM
+* LOCO is at JXN 53
+TRAIN ISL
+throw 78 1
+throw 400 1
+throw 178 0
+throw 318 1
+throw 236 0
+throw 40 0
+Reverse 
+speed @FMED
+AT 319
+speed @FSLO
+AT 631
+TRAIN ISL
+STOP 
+ON STOP
+CALL BBF_MaxTrain 7
+Forward
+SPEED @FSLO
+AT 505
+STOP 
+ON STOP
+TRAIN ISL
+throw 40 1
+throw 618 0
+Reverse 
+speed @FMED
+AT 485
+STOP
+ON STOP
+AFTER 0:02:00
+TRAIN ISL
+CALL BBF_DropAllCars 2

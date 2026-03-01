@@ -1,0 +1,22 @@
+TRAIN $x_train
+ AT 132
+ THROW 1319 0
+ THROW 1316 0
+ THROW 5331 1
+ AT 1028
+ SPEED @PSLO
+ * double_cross over to InterCity tracks
+  THROW 1271 1 
+  THROW 1270 1
+  THROW 1266 1
+  THROW 466 1
+ SPEED @PMAX
+ AT 359
+ THROW 14 0
+ THROW 13 0
+ AT 897
+ SPEED @PSLO
+ AT 997
+ STOP
+ ON STOP
+ ECHO $rrclock $x_train has arrived at Georgetown Station

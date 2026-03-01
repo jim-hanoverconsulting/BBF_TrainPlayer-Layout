@@ -1,0 +1,29 @@
+ TRAIN LF2
+ ECHO SCRIPT  LF2_To62
+ * The loco has the GT Loco trailing (facing east) so it reverses out of the loco barn.
+  * ECHO "HF1 has priority, LF2 waiting 30 seconds"
+  * AFTER 0:30
+  ECHO $rrclock LF2 moving to JXN 62
+ Let MaxTrain = 17
+ SET LF2Active 1
+ THROW 259 0
+ THROW 1018 0
+ THROW 76 0
+ REVERSE
+ SPEED @FMED
+ AT 77
+ STOP
+ ON STOP
+ THROW 76 2
+ FORWARD
+ SPEED @FMED
+ AT 139
+ THROW 1056 0
+ THROW 953 0
+ THROW 707 0
+ THROW 225 0
+ THROW 267 0
+ THROW 116 0
+ AT 62
+ STOP
+ ON STOP

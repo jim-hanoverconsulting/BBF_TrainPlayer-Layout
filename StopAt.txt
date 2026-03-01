@@ -1,0 +1,11 @@
+** StopAt is a Script which immediately slows down a train when it is called and stops it at a designated spot on the track.
+** The Script is intended for use immediately after exiting a followroute string of junctions so the argument should NOT be a switch within the FollowRoute string.
+** The single argument (stop position) can be junction number (track connection),a position (t j d),or name of a small spot sized station.
+** Example call: CALL FollowRoute "156 0,234 1,262 0,54 1"F 25 ** then ** CALL stopat "(26 26 50)" 
+** Here the script will stay in the Script until the first car reaches the last junction in the followroute string then it will immediately slow to 5 mph and stop when it reaches the designated spot.
+** _____________________
+   speed 5
+   at %1
+   stop
+** _____________________
+** End of Script Stopat.  RF151201.

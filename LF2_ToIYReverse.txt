@@ -1,0 +1,26 @@
+TRAIN LF2
+ECHO $rrclock LF2 moving to JXN 190 via IY Reverse track
+SET 178Clear 0
+REVERSE
+SPEED @FSLO
+THROW 78 0
+THROW 967 1
+THROW 148 1
+THROW 766 0
+THROW 123 1
+THROW 167 1
+THROW 159 0
+AT 57
+STOP
+ON STOP
+FORWARD
+THROW 159 1
+THROW 79 1
+* Need a stop junction here to prevent the train from running into the ISL loco in the Engine Shed.
+* Maybe ISL should be moved to the other track?
+
+
+
+
+
+

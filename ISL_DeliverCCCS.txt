@@ -1,0 +1,44 @@
+ECHO SCRIPT: ISL_DeliverCCCS.txt
+TRAIN ISL
+throw 78 1
+throw 400 1
+throw 178 0
+throw 318 1
+
+WHILE (1=1)
+ LET Swpos = $SWITCH(236)
+ IF @Swpos = 1
+  BREAK 
+ ELSE
+  throw 236 1
+ ENDIF
+ENDWHILE
+
+throw 647 1
+Reverse 
+speed @FMED
+AT 44
+TRAIN ISL
+speed @FSLO
+AT 296
+STOP 
+ON STOP
+* Set max train length to 7 cars for CCCS Track 1
+CALL BBF_MaxTrain 7
+FORWARD
+SPEED @FSLO
+AT 223
+STOP 
+ON STOP
+throw 647 0
+REVERSE 
+SPEED @FSLO
+AT 191
+STOP
+ON STOP
+* Drop remaining cars for CCCS on Track 2
+CALL BBF_DropAllCars 2
+TRAIN ISL
+FORWARD
+SPEED @FMED
+* End of Script

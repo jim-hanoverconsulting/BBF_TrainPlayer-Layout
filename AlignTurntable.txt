@@ -1,0 +1,18 @@
+** AlignTurntable is used to check the alignment of Turntable bridge,and rotate it only if it is not already in the correct position.
+** Requires four arguments:
+** %1 The Turntable number.
+** %2 The approach track to align to.
+** %3 the junction nunber connecting the Turntable to the approach track.
+** %4 cw or ccw (for clockwise or counterclockwise rotation.
+** Example call:  CALL AlignTurntable 1 151 156 ccw   (Checks if TT1 is aligned to track 151,if not rotates it to J156 counterclockwise)
+** _____________________
+   local align
+   let align = $turntable(%1,alignedto)
+   if ($findstr(%2,@align)=_1)
+      rotate %1 %3 %4
+      on tablestop
+   endif
+   // Turntable %1 is correctly aligned to track %2
+** _____________________
+** End of Script AlignTurntable
+** Richard Fletcher,October 2014

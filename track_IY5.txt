@@ -1,0 +1,13 @@
+// ISL is at Junction 53
+// $rrclock $x_train is executing TRACK_IY5 procedure.
+ LET cars = $CAPAC("IY5",OCC)
+ IF (@cars > 0)
+  // Set switches to access IY5
+  call Setroute "1087 0,968 0"
+  R @FMED
+  CALL BBF_Coupling 559 R
+  F @FMED
+  AT 79
+  STOP
+  ON STOP
+ ENDIF

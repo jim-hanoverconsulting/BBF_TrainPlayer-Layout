@@ -1,0 +1,17 @@
+TRAIN $x_train
+ECHO $rrclock $x_train has arrived at Acton Station
+CALL BBF_PASSENGERSTOP 3
+ECHO $rrclock $x_train is departing Acton Station
+* Close the ACTON West crossover
+THROW 973 1
+THROW 1055 0
+SPEED @PMAX
+AT 1029
+* Close the BRAMPTON East crossover
+THROW 86 0
+THROW 930 0
+AT 74
+SPEED @PSLO 
+AT 1183
+STOP
+ON STOP

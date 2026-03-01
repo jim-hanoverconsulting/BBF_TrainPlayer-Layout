@@ -1,0 +1,17 @@
+ * Brampton Station
+ TRAIN $x_train
+ CALL BBF_PassengerStop 2
+ ECHO $rrclock $x_train has departed Brampton Station
+ SPEED @PMAX
+ AT 1039
+ THROW 937 0
+ THROW 936 0
+ AT 1071
+ THROW 1075 0
+ THROW 1161 0
+ AT 942
+ SPEED @PSLO
+ AT 999
+ STOP
+ ON STOP
+ ECHO $rrclock $x_train has arrived at Acton Station

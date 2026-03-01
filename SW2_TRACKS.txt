@@ -1,0 +1,8 @@
+   * later, this subroutine can be called with parameters to check different tracks
+   SET FYTrainFound 0
+   Let cars = $TRACK($1, Occupiedby)   
+   Let CarCount = $set(@cars, Count)
+   IF @CarCount >0
+    ECHO $rrclock train found @CarCount cars on $1
+    SET FYTrainFound 1
+   ENDIF

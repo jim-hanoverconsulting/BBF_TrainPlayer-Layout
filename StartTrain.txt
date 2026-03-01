@@ -1,0 +1,19 @@
+** StartTrain is a Script to restart a specified stationary train moving again if its original script has terminated
+** The specified train would need to be standing,it will start moving in the specified direction and at the specified speed.
+** Thereafter it would need to respond to any junction actions that it crossed.
+** This call is made from within the script of a different train,from a JA triggered by another train or from the Master Script. 
+** The calling script will continue immediately.
+**
+** StartTrain requires three arguments:
+** %1 the Name or label of the train to be started.
+** %2 the direction of travel  F R or T   (Forward,Reverse or Toggle)
+** %3 the speed required.
+**
+** Example call: CALL StartTrain Peddler F 10  
+** Starts the named train "Peddler"moving Forward at 10 mph.
+** ___________________________
+   call settraindirection %1 %2
+   call settrainspeed %1 %3
+** ___________________________
+** End of Script StartTrain
+** Richard Fletcher,October 2014

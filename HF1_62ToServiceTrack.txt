@@ -1,0 +1,27 @@
+  TRAIN HF1
+  REVERSE
+  SPEED @FMED
+  ECHO $rrclock HF1 is returning to the service track.
+  THROW 116 0
+  THROW 267 0
+  THROW 225 0
+  THROW 707 0
+  THROW 953 0
+  THROW 1056 0
+  AT 139
+  THROW 76 3
+  SPEED @FMED
+  AT 120
+  STOP
+  ON STOP
+  TRAIN HF1
+  THROW 76 1
+  FORWARD
+  SPEED @FMED
+  THROW 1018 1
+  THROW 1181 1
+  AT 381
+  TRAIN HF1
+  SPEED @FSLO  
+  ECHO $rrclock HF1 is now parked on the service track.
+  SET HF1ACTIVE 0

@@ -1,0 +1,44 @@
+* Script to navigate a passenger train eastbound around the layout.
+SPEED @PSLO
+AT 607
+SPEED @PMAX
+AT 121
+SPEED @PMED
+AT 48
+SPEED @PSLO 
+AT 206
+STOP
+ON STOP
+ECHO $rrclock $x_train has arrived at Brighton Station
+CALL BBF_PASSENGERSTOP 3
+AFTER 0:02
+ECHO $rrclock $x_train is departing Brighton Station
+AT 731
+THROW 477 0
+THROW 890 1
+SPEED @PMAX
+
+AT 593
+WHILE (1=1)
+LET SW155 = $SWITCH(155)
+ IF @SW155 = 1
+   THROW 155 0
+ ELSE
+   BREAK
+ ENDIF
+ENDWHILE
+
+AT 154
+ECHO $rrclock $x_train is heading to Intercity tracks.
+THROW 776 0
+* TO InterCity tracks
+SPEED @PMED
+AT 628
+THROW 4 0	
+AT 453
+THROW 908 1 
+AT 51
+SPEED @PSLO 
+AT 1182
+STOP
+ON STOP

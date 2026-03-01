@@ -1,0 +1,51 @@
+TRAIN HF1
+ECHO $rrclock Starting HF1 ChkStaging script.
+SET HF1-Proceed 0
+LET TrainFound  = 0
+LET TrackName = "Stage1"
+CALL BBF_Occupancy @TrackName
+IF (@carcount >0) 
+     LET TrainFound = 1     
+     SET HF1ST 1
+     SET HF1Active 1
+     THROW 249 0
+     THROW 250 0
+     THROW 254 1
+ELSE
+    LET TrackName = "Stage2"
+    CALL BBF_Occupancy @TrackName
+    IF (@CarCount > 0) 
+        LET TrainFound = 1  
+        SET HF1ST 2
+        SET HF1Active 1
+        THROW 249 0
+        THROW 250 0
+        THROW 254 0
+    ELSE
+         LET TrackName = "Stage3"
+         CALL BBF_Occupancy @TrackName
+         IF (@CarCount > 0)
+           LET TrainFound = 1  
+           SET HF1ST 1
+           SET HF1Active 1
+           THROW 249 0
+           THROW 250 1
+         ELSE
+           LET TrackName = "Stage4"
+           IF (@CarCount > 0)
+               LET TrainFound = 1  
+               SET HF1ST 2
+               SET HF1Active 1
+               THROW 249 1
+           ELSE
+              ECHO $rrclock HF1 has no trains in Staging.
+             LET TrainFound = 0
+         ENDIF 
+       ENDIF 
+    ENDIF 
+ENDIF 
+ECHO HF1ST = @HF1ST
+ECHO SW2ST = @SW2ST 
+ECHO LF2ST = @LF2ST 
+ECHO ISLST = @ISLST
+ECHO $rrclock HF1 ChkStaging script completed. 

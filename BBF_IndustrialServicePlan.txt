@@ -1,0 +1,37 @@
+* Script Outline to provide service to Industrial Clients
+* Clients have been initialized with cars of the appropriate class,spotted on their sidings
+* The ISL engine will execute these scripts.
+* A sequence consists of 8 scripts called to service each of 4 clients
+* Therre are 4 PickupLoadedCars (PLCn) scripts and 4 DeliverEmptyCars (DLCn) scripts
+LET sequence = RAND(1_4)
+IF (@sequence = 1)
+  Call PLC1
+  CALL DLC1
+  CALL PC2
+  CALL DLC2
+  CALL PLC3
+  CALL DLC3
+  CALL PLC4
+  CALL DLC4
+ELSEIF (@sequence = 2)
+  CALL PLC2
+  CALL DLC2
+  Call PLC1
+  CALL DLC1
+  CALL PLC3
+  CALL DLC3
+ELSEIF (@sequence = 3)
+  CALL PLC3
+  CALL DLC3
+  CALL PLC4
+  CALL DLC4
+ELSEIF (@sequence = 4)
+  CALL PLC4
+  CALL DLC4
+  CALL PLC2
+  CALL DLC2
+  Call PLC1
+  CALL DLC
+  CALL PLC3
+  CALL DLC3
+ENDIF

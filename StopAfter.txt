@@ -1,0 +1,8 @@
+** StopAfter <jxn> 
+** go past specified jxn,slow down,stop
+** _________________
+after %1 speed 3
+after 0:0:04 stop
+** _________________
+** Originally released with version 6.0
+

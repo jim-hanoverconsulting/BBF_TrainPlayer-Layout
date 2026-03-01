@@ -1,0 +1,36 @@
+Guide for logic for the ISL operations:
+The script code will be modular, in the locomotive code space,  so that it is nested only 2 layers deep for ease of reading and debugging and maintenance.
+The locomotive is started by LF2 when it has dropped a train and is at the 330 switch, heading back to Fairport.
+Because LF2 sends the START command only after it has dropped a train, ISL will always start from JXN 53.
+
+LF2 sends the START command to ISL
+IF ISL is already active, then it is either at JXN 53 or on its way there.
+ELSEIF ISL is inactive, then it is in the Engine Shed.
+  Move it from the Engine Shed to JXN 53
+ENDIF
+FROM JXN 53:
+
+ISL checks track IY4 to see if it is occupied.
+IF IY4 is occupied, then ISL moves and couples to the train. 
+   ISL determines who the train belongs to by whether the HF1ST variable is 1 (TRAIN 1 CCCS/MF) OR 2 TRAIN 2 CBM/CPL)
+   ISL assigns the train ID to its own FUR1ST variable.
+   When it has coupled to the train it pulls it to JXN 79 (to clear the yard ladder)
+   ISL then sets the route to the customer siding based on the FUR1ST variable
+   FURX delivers the train to the customer siding.
+   FUR1ST then returns to JXN 53.
+ENDIF
+
+ISL checks track IY5 to see if it is occupied.
+IF IY5 is occupied, then ISL moves and couples to the train. 
+   ISL determines who the train belongs to by whether the cars HF2ST variable is 1 (TRAIN 1 CCCS/MF) OR 2 TRAIN 2 CBM/CPL)
+   ISL assigns the train to its own FUR2ST variable.
+   When it has coupled to the train it pulls it to JXN 79 (to clear the yard ladder)
+   ISL then sets the route to the customer siding based on the FUR2ST variable
+   ISL delivers the train to the customer siding.
+   ISL then returns to JXN 53.
+ENDIF
+ISL moves from JXN 53 to the Engine Shed and becomes inactive.
+
+** This code could be "looped" to provide continuous operation.
+
+Create similar logic flow files for the HF1, SW2 and LF2 operations.

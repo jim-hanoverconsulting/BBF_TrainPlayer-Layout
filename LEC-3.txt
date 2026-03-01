@@ -1,0 +1,26 @@
+TRAIN $x_train
+ECHO $rrclock $x_train has arrived at Brampton Station
+CALL BBF_PASSENGERSTOP 2
+ECHO $rrclock $x_train is departing Brampton Station
+SPEED @PMAX
+AT 347
+SPEED @PSLO 
+AT 75
+STOP
+ON STOP
+ECHO $rrclock $x_train has arrived at Milton Station
+CALL BBF_PASSENGERSTOP 2
+ECHO $rrclock $x_train is departing Milton Station
+* Open the MILTON East crossover
+THROW 1158 1
+THROW 670 0
+SPEED @PMAX
+* just east of the Milton East crossover
+AT 293 
+* Open the GEORGETOWN West crossover
+THROW 683 0
+AT 220
+SPEED @PSLO	
+AT 96
+STOP
+ON STOP

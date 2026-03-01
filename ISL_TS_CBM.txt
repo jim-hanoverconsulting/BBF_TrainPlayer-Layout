@@ -1,0 +1,30 @@
+TRAIN ISL
+* Receive START command from LF2
+LET TRACKNAME = IY4
+CALL BBF_Occupancy @TrackName
+IF @TrainFound = 1
+   SET ISLActive 1
+   SET ISLST CBM
+   CALL ISL_ShedTo53
+   CALL ISL_53ToIY4
+   CALL ISL_IYTo53
+   CALL ISL_DeliverCBM
+   CALL ISL_CBMTo53
+ENDIF
+LET TRACKNAME = IY5
+CALL BBF_Occupancy @TrackName
+IF @TrainFound = 1
+   SET ISLST CPL
+   IF (ISLActive <> 1)
+     SET ISLActive 1
+     CALL ISL_ShedTo53
+   ENDIF
+   CALL ISL_53ToIY5
+   CALL ISL_IYTo53
+   CALL ISL_DeliverCPL
+   CALL ISL_CPLTo53
+   CALL ISL_53ToShed
+ELSE
+   ECHO $rrclock ISL no cars found on IY5 - returning to shed
+   CALL ISL_53ToShed
+ENDIF

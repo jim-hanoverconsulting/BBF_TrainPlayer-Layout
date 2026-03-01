@@ -1,0 +1,31 @@
+* Script to inspect Staging Track 1 for cars to pickup
+*Script to select a Staging Track that has cars to
+* haul to the Fairport Yard.
+// $rrclock $x_train Executing the StagingPickup script...
+*Inspect Track 1 _ Track segment numbers are hard_coded
+* because the @variable did not seem to work
+Let T1CarTotal = 0
+Let cars = $TRACK(426,OccupiedBy)
+Let CarCount = $set(@cars,Count)
+Let T1CarTotal = @T1CarTotal + @CarCount
+Let cars = $TRACK(422,OccupiedBy)
+Let CarCount = $set(@cars,Count)
+Let T1CarTotal = @T1CarTotal + @CarCount
+// $rrclock $x_train Cars on Track 1: @cars
+// $rrclock $x_train Number of cars on Track 1: @CarCount
+IF(@T1CarTotal >14)
+  Let TrainFound = 1
+  THROW 1273 0
+  THROW 1270 0
+  THROW 1274 0
+  THROW 1266 0
+  THROW 249 1
+  THROW 250 0
+  THROW 254 0
+ENDIF
+AT 253
+F @CUP
+ON COUPLE
+STOP
+ON STOP
+* End of Script _ return to calling Script

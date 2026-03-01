@@ -1,0 +1,18 @@
+** RunningSounds is a Script to switch the Running Sounds On or Off
+** The Script requires one argument: %1 should be On or Off
+** Example Call: CALL RunningSounds On
+** _________________________
+   if (%1 = Off)
+      if ($setting("loco sounds")=1)
+         view "Running Sounds"
+         // $rrclock $x_train Running Sounds switched off
+      endif
+   else
+      if ($setting("loco sounds")=0)
+         view "Running Sounds"
+         // $rrclock $x_train Running Sounds switched on
+      endif
+   endif
+** _________________________
+** End of Script RunningSounds
+** Richard Fletcher,October 2014

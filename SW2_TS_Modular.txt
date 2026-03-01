@@ -1,0 +1,43 @@
+ECHO SCRIPT SW2_TS_MODULAR starting
+* TRAIN SW2
+CALL SW2_ToYard
+* couple to the FreightCut1 cars on Track 1
+ECHO $rrclock SW2 coupling to FreightCut1 cars on Track 1
+CALL SW2_349ToFC1
+* pull the FreightCut1 cars off Track 1 and set SW2ST
+CALL SW2_FC1To453
+* push the cars onto Track 2 assign the current ST value to LF2ST
+* LF2 will check IY2 for cars so don't start LF2 until train is on FY2
+CALL SW2_453ToFY2
+IF (@LF2Active = 0)
+  ECHO $rrclock LF2 is not active, SW2 is starting LF2.
+  START LF2
+  SET LF2ST @SW2ST
+ENDIF
+* return to the Stop Junction 349
+CALL SW2_366To349
+
+* * * TRAIN SW2
+* couple to the FreightCut2 cars on Track 1
+CALL SW2_349ToFC2
+* pull the FreightCut2 cars off Track 1
+CALL SW2_FC2To453
+* push the cars onto Track 2
+CALL SW2_453ToFY2
+IF (@LF2Active <> 1)
+  ECHO $rrclock LF2 is not active, SW2 is starting LF2.
+  START LF2
+  SET LF2ST @SW2ST
+  ECHO HF1ST = @HF1ST
+  ECHO SW2ST = @SW2ST 
+  ECHO LF2ST = @LF2ST 
+  ECHO ISLST = @ISLST
+ENDIF
+* Return to the Stop Junction
+CALL SW2_366To349
+ECHO $rrclock SW2 returning to Loco Barn
+CALL SW2_ToHome
+* Signal HF1 its clear to head to FY1, then return to the Loco Barn
+ECHO $rrclock Setting HF1-PROCEED to 1
+SET HF1-PROCEED 1
+ECHO End of script SW2_TS_MODULAR

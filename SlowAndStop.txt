@@ -1,0 +1,14 @@
+** SlowAndStop is a Script to slow down a train at a designated spot and stop it at another designated spot.
+** It requires three arguments:
+** %1 the position to slow down at,this can be a track connection or a position (t j d),it should NOT be a switch in any preceding FollowRoute string.
+** %2 the approach speed required
+** %3 the position to stop the front car at,this can be a junction (track connection),a position (t j d),or name of a small spot sized station.
+** Example call:  CALL slowandstop 26 8 "(26 26 50)"
+** _____________________
+   at %1
+   speed %2
+   at %3
+   stop
+** _____________________
+** End of Script SlowAndStop
+** Richard Fletcher,November 2014

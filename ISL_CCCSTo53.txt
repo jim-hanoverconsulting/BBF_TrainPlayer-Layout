@@ -1,0 +1,10 @@
+TRAIN ISL
+throw 318 1
+throw 178 0
+throw 400 1
+throw 78 1
+Forward 
+speed @FMED
+AT 53
+STOP
+ON STOP

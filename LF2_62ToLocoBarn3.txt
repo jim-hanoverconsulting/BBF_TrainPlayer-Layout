@@ -1,0 +1,25 @@
+TRAIN LF2
+* From Junction 62 on the East Ladder
+throw 116 0
+throw 267 0
+throw 225 0
+throw 707 0
+throw 953 0
+throw 1056 0
+REVERSE
+SPEED @FMED
+AT 139
+throw 76 3
+AT 120
+STOP
+ON STOP
+TRAIN LF2
+FORWARD
+SPEED @FMED
+throw 76 1
+throw 1018 0
+throw 259 0
+throw 1060 1
+AT 512
+STOP
+SET LF2Active 0

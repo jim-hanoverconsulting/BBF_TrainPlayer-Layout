@@ -1,0 +1,15 @@
+LET cars = $capac("MF4",Occ)
+// if the TRACK_MF4 is occupied,set the switches for access
+IF (@cars > 0)
+  R @FMED
+  AT 94
+  CALL Setroute "1570 0,1588 1,1623 0"
+  // slow to coupling speed
+  AT 1961
+  R @CUP
+  ON COUPLE
+  STOP
+  CALL BBF_MaxTrain 2
+  F @FMED
+  AT 334
+ENDIF

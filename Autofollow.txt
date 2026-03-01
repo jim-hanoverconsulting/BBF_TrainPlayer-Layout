@@ -1,0 +1,14 @@
+** Autofollow is a Script to switch the Autofollow function On or Off
+** The Script requires one argument: %1 should be On or Off
+** Example Call: CALL Autofollow On
+** _________________________
+   if (%1 = On)
+      call $view(show,auto-follow)
+         // $rrclock $x_train Auto-follow switched on
+   else
+      call $view(hide,auto-follow)
+         // $rrclock $x_train Auto-follow switched off
+   endif
+** _________________________
+** End of Script Autofollow
+** Richard Fletcher,October 2014,Updated December 2015

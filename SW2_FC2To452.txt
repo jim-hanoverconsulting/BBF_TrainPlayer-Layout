@@ -1,0 +1,12 @@
+TRAIN SW2
+* FreightCut2
+IF (@HF1ST = 2)
+  ECHO $rrclock SW2 is holding 1 LAYOUT minute until LF2 clears FY2.
+  AFTER 0:0:09
+ENDIF
+THROW 361 0
+FORWARD
+SPEED @FMED
+AT 453
+STOP
+ON STOP

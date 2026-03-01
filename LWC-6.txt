@@ -1,0 +1,10 @@
+TRAIN $x_train
+ SPEED @PMED
+ * Brighton Track 2
+ AT 550
+ THROW 447 1
+ AT 196
+ SPEED @PSLO
+ AT 686
+ STOP
+ ON STOP 

@@ -1,0 +1,23 @@
+TRAIN $x_train
+***********************************
+* Brighton Station
+***********************************
+ ECHO $rrclock $x_train has arrived at Brighton Track 3
+ CALL BBF_PASSENGERSTOP 2
+ SPEED @PMED
+ ECHO $rrclock $x_train has departed Brighton Station
+ AT 478
+ THROW 917 0
+ THROW 65 0
+ AT 608
+ THROW 1044 1
+ THROW 217 1
+ THROW 878 0
+ THROW 879 0
+ THROW 1015 1
+ THROW 91 1
+ LET sw1044=$switch(1044)
+ while sw1044=0
+   throw 1044 1
+ endwhile
+ SPEED @PMED

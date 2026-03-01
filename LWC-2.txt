@@ -1,0 +1,15 @@
+TRAIN $x_train
+ * Georgetown Station
+  CALL BBF_PASSENGERSTOP 2
+ ECHO $rrclock $x_train has departed Georgetown Station
+ SPEED @PMAX
+ THROW 855 0
+ AT 646
+ THROW 756 0
+ THROW 1178 1
+ AT 1178
+ SPEED @PSLO
+ AT 1163
+ STOP
+ ON STOP
+ ECHO $rrclock $x_train has arrived at Milton Station

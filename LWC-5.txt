@@ -1,0 +1,15 @@
+TRAIN $x_train
+* Acton Station
+ CALL BBF_PassengerStop 3
+ IF $TRAIN=GoTrain-2
+  AFTER 0:06
+ ENDIF
+ ECHO $rrclock $x_train has departed Acton Station
+ FORWARD
+ SPEED @PMED
+ AT 1111
+ * merge to single track
+ THROW 908 0
+ AT 29
+ THROW 4 0
+ SPEED @PMAX 

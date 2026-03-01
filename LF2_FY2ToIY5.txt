@@ -1,0 +1,51 @@
+TRAIN LF2
+ECHO $rrclock LF2 moving from FY2 to IY5 and starting HF1 for 2nd train.
+* ECHO LF2 is holding until GoTrain-6 has cleared East Curve
+* AFTER 0:15
+FORWARD
+SPEED @FSLO
+AT 748
+
+* force the switch position change for this subroutine.
+WHILE (1=1)
+  LET SW695 = $SWITCH(695,Position)
+  IF (@SW695 = 0)
+    BREAK
+  ELSE
+    ECHO $rrclock LF2 throwing 695 to 0.
+    THROW 695 0
+  ENDIF
+ENDWHILE
+
+START HF1
+
+THROW 1125 1
+THROW 153 1
+THROW 977 1
+THROW 1090 1
+THROW 1044 0
+AT 291
+SPEED @FMED
+THROW 65 0
+THROW 917 1
+THROW 281 0
+THROW 330 1
+Let cars = $TRACK("IY5",OccupiedBy)
+Let CarCount = $SET(@cars,Count)
+TRAIN LF2
+IF (@CarCount = 0)
+   ECHO $rrclock LF2 dropping @LF2ST train on IY5
+   AT 175
+   STOP
+   ON STOP
+   CALL BBF_DropAllCars 2
+ENDIF
+TRAIN LF2
+THROW 968 0
+THROW 967 0
+THROW 78 0
+FORWARD
+SPEED @FSLO
+AT 53
+STOP
+ON STOP

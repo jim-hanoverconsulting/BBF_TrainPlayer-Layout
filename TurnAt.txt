@@ -1,0 +1,13 @@
+** TurnAt is a Script to go past a junction,throw the switch,change direction and run back through the junction at 5 mph.
+** Requires one argument,%1 the junction number
+** Example call: CALL turnat 23
+** ___________________
+   after %1 speed 4
+   after 0:0:04 stop
+   throw %1
+   let $x_train($x_train,direction) = "T"
+   speed 5
+** ___________________
+** End of Script TurnAt
+** Originally released with version 6.0,modified October 2014 to use direction Toggle.
+

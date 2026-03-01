@@ -1,0 +1,71 @@
+* * TRAIN LF2
+ECHO Script lf2_pup_iy3 started.
+  THROW 968 0
+  THROW 1087 0
+  FORWARD
+  SPEED @FMED
+  AT 191 
+  STOP
+  ON STOP
+  THROW 53 1
+  THROW 400 1
+  THROW 81 0
+  THROW 188 1
+  REVERSE
+  SPEED @FMED
+  AT 253
+  STOP
+  ON STOP
+  //LF2 is has completed the turn and will go to IY3
+  THROW 281 0
+  THROW 330 1
+  AT 281
+  STOP
+  ON STOP
+  THROW 330 0
+  THROW 114 0
+  REVERSE
+  SPEED @FMED
+  AT 671
+  SPEED @CUP
+  ON COUPLE
+  STOP
+  ON STOP
+  FORWARD
+ SPEED @FMED
+ AT 179
+ THROW 114 0
+ THROW 115 0
+ THROW 330 0
+ THROW 944 0
+ AT 687
+ THROW 917 1
+ THROW 65 0
+ FORWARD
+ SPEED @FMAX
+ AT 659
+ FORWARD
+ SPEED @FMED
+ ECHO $rrclock LF2 is setting a route through Fairport East Ladder.
+ THROW 116 0
+ THROW 267 0
+ THROW 225 0
+ THROW 707 0
+ THROW 953 0
+ THROW 1056 1
+ ECHO $rrclock LF2 is pulling MF train to IY8.
+ THROW 717 0
+ THROW 573 3
+ THROW 106 2
+ THROW 76 3
+ ECHO $rrclock LF2 is traversing the Fairport East Ladder.
+ THROW 1056 0
+ THROW 953 0
+ THROW 707 0
+ THROW 225 0
+ THROW 267 0
+ THROW 116 0
+ AT 62
+ STOP
+ ON STOP
+ echo lf2_pup_iy3 completed.

@@ -1,0 +1,14 @@
+ECHO SCRIPT ISL_CPLTo53.txt
+TRAIN ISL
+throw 297 1
+throw 323 0
+throw 318 0
+throw 178 0
+throw 400 1
+throw 78 1
+FORWARD 
+SPEED @FMED
+AT 53
+TRAIN ISL
+STOP
+ON STOP

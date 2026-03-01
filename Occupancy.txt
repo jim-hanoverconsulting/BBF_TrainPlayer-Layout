@@ -1,0 +1,9 @@
+*Script to check track occupancy
+// Let TrackID = %1
+Let cars = $TRACK(%1,Occupiedby)
+Let CarCount = $set(@cars,Count)
+IF (@CarCount = 0)
+   // $rrclock $x_train found no cars on track %1
+ELSE
+   // $rrclock $x_train found @CarCount on track %1
+ENDIF

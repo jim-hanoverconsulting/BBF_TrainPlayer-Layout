@@ -1,0 +1,28 @@
+** UnloadCarHere is a Script to unload an individual car on the fly as it crosses a specific Junction Action on the track.
+** It can be used for any car type,but is intended mainly for unloading hoppers and drop bottom gondolas.
+** The trigger in the Junction Action should normally be set to the required AAR code for the type of car to be unloaded.
+** If the aar of the car does not match that specified in the Junction Action this Script will not be called.
+** If the car is already empty no action will be taken.
+** The Script uses one argument which is an integer value stating a maximum speed,if this speed is exceeded the car will not unload.
+**
+** Example Call: CALL UnloadCarHere 3    
+** This will unload the current car if it is travelling at or less than the specified speed.
+** Default loads and load status can be changed with the SetCarProps Script.
+** _____________________________
+   local t,c
+   let t = $x_train
+   let c = $x_car
+   if ($x_train(@t,speed) <= %1)
+      if ($car(@c,loaded)="1")
+         Unload Car @c
+         // $rrclock $x_train @t unloading @c
+      endif 
+   endif
+** _____________________________
+** Note $x_train is the train detected as switching this spur
+** and $x_car is the car detected currently in the unloading area  
+** Control of this train now returns to the calling script
+** Or to the operator if it was driven here without a script
+** _____________________________
+** End of Script UnloadCarHere
+** Richard Fletcher,October 2014

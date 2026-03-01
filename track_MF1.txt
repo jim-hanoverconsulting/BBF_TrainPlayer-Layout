@@ -1,0 +1,14 @@
+ LET cars = $capac("MF1",Occ)
+ IF (@cars > 0)
+  R @FMED
+  CALL Setroute "1570 1,534 0"
+  AT 2055
+  R @CUP
+  ON COUPLE
+  STOP
+  ON STOP
+  F @FMED
+  AT 334
+  STOP
+  ON STOP
+ ENDIF

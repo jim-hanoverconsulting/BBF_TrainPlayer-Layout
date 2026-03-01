@@ -1,0 +1,17 @@
+** StopUntil stops a train until a designated variable returns a specified value.
+** This can be used to hold a train at any point on a layout until the required value is set by another script
+** Typical useage would be to hold a train in a siding for a meet until the adjacent track was occupied by the other train
+**
+** StopUntil until requires three parameters %1 %2 %3
+** %1 is the name of a variable
+** %2 is the value waited for in the named variable
+** %3 is the speed required when restarting the train
+**
+** Example call: CALL stopuntil variablename valueneeded speedtogo
+** _____________________________________
+   SET Trainspeed %3
+   WHILE (@%1 <> %2); STOP; ENDWHILE
+   Speed @Trainspeed
+** _____________________________________
+** End of Script StopUntil
+** Richard Fletcher,September 2014

@@ -1,0 +1,52 @@
+// MS_INIT SCRIPT  Setting up variables.
+CALL AXEOPS
+CALL AUTOFOLLOW ON
+CALL $VIEW(hide,labels)
+CALL $view(show,clock)
+CALL $view(show,script tools)
+CALL $view(show,schedule)
+CALL $view(hide,"background")
+CALL $view(show,"BG Scenery")
+// Train speeds are declared in MPH; unified with these global variables (P=passenger,F = freight)
+SET PMAX  85
+SET PMED  65
+SET PSLO  45
+SET FMAX  50
+SET FMED  35
+SET FSLO 20
+SET CUP 6
+SET PHASE 0
+
+/* ST = Staging Train (there are 2 and they are duplicated in the staging yard).
+Each loco has an ST varioable to identify the current customer train being handled.
+SET HF1ST 0
+SET SW2ST 0
+SET LF2ST 0
+SET ISLST 0
+Each loco will "hand off" the ST value to the next loco. The point being that the last loco (ISL) 
+will know which customer train it is delivering while the first loco (HF1) is picking up cars for the next customer train.
+*/
+SET carcount 0
+SET HF1Active 0
+SET SW2Active 0
+SET LF2Active 0
+SET ISLActive 0
+/* Testing for HF1 to get the correct train from the staging yard.
+ Variable ST is used to identify the train in the staging yard - train 1 is CCCS and MF,Train 2 is CBM and CPL.
+ HF1 will initialize the variable when it executes the HF1_Chkstaging script.
+ ISL will start HF1 to pull Train2 when it couples to the MF train.
+ ISLActive is used to identify if the ISL is in the Engine Shed or at JXN 53.
+ ST 1 train is CCCS and MF
+ ST 2 train is CBM and CPL
+ ST signals ISL (CCCS,MF) or FURX2 (CBM,CPL)
+ as well as the corresponding LF2 Train1 and Train2
+ FY = Fairport Yard,FY1,FY2,etc. = tracks
+ STAGE = Staging Yard. Stage1,Stage2,etc = tracks
+ IY = Industry Yard. IY1,IY2,etc. = tracks
+ */
+SET $rrclock(6:00) 
+clock reset
+clock start
+// Phase 0 is Passenger service and the initial distribution of cars from staging.
+// Phase 1 starts pickups from customers and full operations.
+CLS

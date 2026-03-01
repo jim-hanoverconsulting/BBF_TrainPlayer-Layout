@@ -1,0 +1,8 @@
+  * * TRAIN SW2
+  REVERSE 
+  SPEED @FMED
+  THROW 361 1
+  AT 182
+  STOP
+  ON STOP
+  ECHO SW2_To182Hold complete 

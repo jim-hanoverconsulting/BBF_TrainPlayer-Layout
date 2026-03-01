@@ -1,0 +1,35 @@
+** HoldForTimetable is a Script to hold up processing in the calling script until the next departure time for the calling train.
+** Please see the separate Script SetTimetable for attaching a timetable to a train.
+** The train is first stopped by a Junction Action and this routine called to find the next departure time.
+** The script is then held up by this routine until the scheduled time is reached,then control is returned to the calling script.
+** The commands to restart the train should be in the calling script immediately after the call to this Script.
+** The train is not restarted from this script as further checks may be needed if a train meet is scheduled,or to check the block ahead is clear.
+** The timetable to be checked is carried as a property of the train in the form 0700,0730,thru,0800,0900,thru,0920  or 07:00,07:30,etc etc.
+** The word "thru"can be substituted for a departure time at stations where the train is not required to stop.
+** Calls to this Script do not require arguments,all required information is available from the train running the script. 
+** Example Call made from Junction Action after the train has stopped:  CALL HoldForTimetable
+** _______________________
+   local t,tt,departure
+   let t = $x_train
+   let tt = $x_train(@t,timetable)
+   if (tt <> ")    
+      let departure = $string(@tt,nexttoken,",")
+      if (tt <> ")    
+         let $x_train(@t,timetable) = @tt
+      endif
+      if (@departure = "thru")
+         // $rrclock $x_train $rrclock _ @t does not stop here.
+         return
+      endif
+      if ($string(@departure,contains,":") = 0)
+         Let departure = $substr(0,2,@departure) + ":"+ $substr(2,2,@departure)
+      endif 
+      // $rrclock $x_train $rrclock _ @t is scheduled to depart at @departure
+      while (@departure > $rrclock)
+         stop
+      endwhile
+      // $rrclock $x_train $rrclock _ @t is now scheduled to depart.
+   endif
+   ** _______________________
+** End of Script HoldForTimetable
+** Richard Fletcher,October 2014

@@ -1,0 +1,65 @@
+  * * TRAIN LF2
+  // SCRIPT LF2_PUP_IY2
+  //LF2 is at junction 191,at the south end of the Industry.
+  //It will couple to the loaded train on IY2 (CCCS)
+  // $rrclock LF2 is performing a run_around to IY2
+    THROW 1087 2
+    THROW 400 1
+    THROW 125 1
+    THROW 281 1
+    REVERSE
+    SPEED @FMED
+    AT 253
+    STOP
+    ON STOP
+    THROW 281 0
+    THROW 330 1
+    FORWARD
+    SPEED @FSLO
+    AT 281
+    STOP
+    ON STOP
+    THROW 330 0
+    THROW 115 1
+    THROW 114 1
+    THROW 105 0
+    THROW 1089 1
+    REVERSE
+    SPEED @FMED
+    AT 1089
+    SPEED @CUP
+    ON COUPLE
+  // $rrclock LF2 has coupled and is pulling CCCS to Fairport
+  CALL LF2_ToFY1
+  FORWARD
+  SPEED @FMED
+  THROW 946 0
+  THROW 1194 0
+  AT 1194
+  STOP
+  ON STOP
+  CALL BBF_DropAllCars 2
+  THROW 253 1
+  THROW 557 0
+  FORWARD
+  SPEED @FMED
+  AT 1132
+  STOP
+  ON STOP
+  THROW 557 1
+  THROW 1194 0
+  THROW 946 0
+  REVERSE
+  SPEED @FMED
+  AT 1194
+  REVERSE
+  SPEED @CUP
+  ON COUPLE
+  STOP
+  ON STOP
+  FORWARD
+  SPEED @FMED
+  AT 281
+  ECHO LF2_PUP_IY2 completed
+  
+

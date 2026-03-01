@@ -1,0 +1,31 @@
+TRAIN ISL
+ECHO Delivering MF cars to customer.
+throw 78 1
+throw 400 0
+throw 1570 1
+throw 534 1
+Reverse 
+speed @FMED
+AT 1798
+Reverse 
+speed @FSLO
+AT 461
+STOP 
+ON STOP
+ECHO $rrclock ISL dropping @ISLST cars at customer.
+CALL BBF_MaxTrain 7
+FORWARD
+SPEED @FSLO
+TRAIN ISL
+AT 3128
+STOP 
+ON STOP
+throw 1570 0
+throw 1588 0
+Reverse 
+speed @FMED
+AT 548
+STOP
+ON STOP
+CALL BBF_DropAllCars 2
+* End of script

@@ -1,0 +1,46 @@
+ECHO ISL Modular Train Script for CCCS/MF trains
+* Receive START command from LF2
+* The variable ISLActive is required to control the timing of this script
+* The variable is set to 0 by the Engine Shed stop junction.
+TRAIN ISL
+LET TrackName = IY4
+CALL BBF_OCCUPANCY @TRACKNAME
+IF @TrainFound = 1
+   SET ISLST CCCS
+   IF (@ISLActive <> 1)
+     SET ISLActive 1
+     ECHO ISLST = @ISLST
+     CALL ISL_ShedTo53
+     CALL ISL_53ToIY4
+     CALL ISL_IYTo53
+   ELSE
+     ECHO ISLST = @ISLST
+     CALL ISL_53ToIY4
+     CALL ISL_IYTo53
+   ENDIF
+   CALL ISL_DeliverCCCS
+   CALL ISL_CCCSTo53
+ENDIF
+* If MF train is present on IY5, pick it up, else return to shed
+* and wait for LF2 to issue another START command.
+TRAIN ISL
+LET TrackName = IY5
+CALL BBF_OCCUPANCY @TRACKNAME
+IF @TrainFound = 1
+   SET ISLST MF
+   IF (@ISLActive <> 1)
+     SET ISLActive 1
+     CALL ISL_ShedTo53
+     CALL ISL_53ToIY5
+     CALL ISL_IYTo53
+   ELSE
+     CALL ISL_53ToIY5
+     CALL ISL_IYTo53
+   ENDIF
+   CALL ISL_DeliverMF
+   CALL ISL_MFTo53
+   CALL ISL_53ToShed
+ELSE
+   ECHO $rrclock ISL no cars found on IY5 - returning to shed and flagged ISLActive = 0
+   CALL ISL_53ToShed
+ENDIF

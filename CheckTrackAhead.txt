@@ -1,0 +1,32 @@
+** CheckTrackAhead is a Script which checks that the track segments ahead of the scripted train are not obstructed.
+** It can be used with either a moving train or a stationary train.
+** This would typically be used before a call to the Script FollowRoute which drives a train along a set route. 
+** If the required tracks are not clear the scripted train will stop and a message will be displayed in the schedule Window.
+** The Script requires a single argument. 
+** %1 is a comma delimited string of track ID numbers as seen in the Show Numbers view.
+**
+** Example call: CALL CheckTrackAhead "156,157,144,42,159,160"
+** Note if the call is made with the train straddling a junction the string must NOT include a track id connected to that junction.
+** _________________________
+   local route,token,train,speed,direction
+   let train = $x_train
+   let speed = $x_train(@train,speed)
+   let direction = $x_train(@train,direction)
+   let route = %1
+   while (1 = 1)
+      let token = $string(@route,NextToken)
+      if (token = EOL);break;endif
+      if ($track(@token,occupiedby) <> ")
+         stop
+         // $rrclock $x_train waiting for track @token to clear.
+         while ($track(@token,occupiedby) <> ");endwhile
+         let route = %1
+         continue
+      endif
+    endwhile
+   // $rrclock $x_train now clear to proceed.
+   let $x_train(@train,direction) = @direction
+   let $x_train(@train,speed) = @speed
+** _________________________
+** End of Script CheckTrackAhead
+** Richard Fletcher,November 2014

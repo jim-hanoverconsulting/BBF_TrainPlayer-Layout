@@ -1,0 +1,12 @@
+** SetTimetable is a Script to add a timetable string to a designated train.
+** The Script requires two parameters,the trainname or engine label,and the timetable string.
+** Example CALL settimetable "Sunshine Coast"0700,0800,0900,thru,1000"
+** Where each time represents the departure time scheduled for each station on the train's route.
+** Thru means the train doesn't stop at that particular station.
+** The timetable string is placed on the designated train for processing with the HoldForTimetable Script.
+** ______________________
+   let $x_train(%1,Timetable) = %2
+** ______________________
+** End of Script SetTimetable
+** Richard Fletcher,November 2014
+

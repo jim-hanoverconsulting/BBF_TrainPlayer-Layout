@@ -1,0 +1,21 @@
+** FlipTrain is used to pick up the scripted train and turn it round so it faces in the opposite direction.
+** Typical use would be to Call the Script from a Junction Action in a staging spur or a hidden spur track.
+** No arguments are needed to flip the scripted train. 
+** An optional argument %1 is permitted to flip a named train instead of the scripted train.
+** If an argument is used it can be a literal train name,a car ID,or the contents of a variable (e.g. @train).
+** Example calls:
+** To flip the scripted train:  CALL fliptrain
+** To flip a named train:       CALL fliptrain trainname
+** -------------------------
+   local t,c
+   if (%1 <> "")
+      let t = %1
+   else
+      let t = $x_train
+   endif
+   let c = $x_train(@t,car 0)
+   CALL $x_train(@t,flip)
+** --------------------------
+** End of Script FlipTrain
+** Richard Fletcher,October 2014,updated January 2016.
+   

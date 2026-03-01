@@ -1,0 +1,13 @@
+LET cars = $capac("MF2",Occ)
+IF (@cars > 0)
+  R @FMED
+  AT 94
+  CALL Setroute "1570 1,534 1"
+  // slow to coupling speed
+  AT 1882
+  R @CUP
+  ON COUPLE
+  STOP
+  ON STOP
+  F @FMED
+ENDIF

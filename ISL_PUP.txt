@@ -1,0 +1,138 @@
+ TRAIN ISL
+ ECHO $rrclock ISL i starting ISL_PUP.txt
+      SET ISLActive 1
+      FORWARD
+      SPEED @FMED
+   *Set the switches to Junction 53
+      throw 180 1
+      throw 123 1
+      throw 766 0
+      throw 148 1
+      throw 967 1
+      throw 78 0
+      AT 53
+      STOP
+      ON STOP
+   *Set the switches to CCCS - shorter train first   
+     throw 78 1
+     throw 400 1
+     throw 178 0
+     throw 318 1
+     throw 236 1
+     throw 647 0
+     Reverse 
+     speed @FMED
+     AT 326
+     Reverse 
+     speed @FSLO
+     AT 459
+     Reverse 
+     speed @CUP
+     ON COUPLE
+     STOP
+     ON STOP
+     THROW 647 0
+     Forward 
+     speed @FMED
+     AT 223
+     STOP
+     ON STOP
+     THROW 647 1
+     Reverse 
+     speed @FSLO
+     AT 44
+     Reverse 
+     speed @CUP
+     ON COUPLE
+     STOP
+     ON STOP
+     Forward 
+     speed @FMED
+     * Clear the route back to Junction 53
+     throw 647 1
+     throw 236 1
+     throw 318 1
+     throw 178 0
+     throw 400 1
+     throw 78 1
+     AT 89
+     STOP
+     ON STOP
+     throw 78 0
+     throw 967 1
+     throw 148 0
+     Reverse 
+     speed @FMED
+     AT 705
+     STOP
+     ON STOP
+     CALL BBF_DropAllCars 2
+     F @FMED
+     * moving forward from the subroutine
+     AT 53
+     STOP
+     ON STOP
+     ECHO $rrclock ISL has completed CCCS pickup
+     * Set switches to get the MF train on MF2
+     throw 78 1
+     throw 400 0
+     throw 1570 1
+     throw 534 1
+     Reverse 
+     speed @FMED
+     AT 375
+     Reverse 
+     speed @FSLO
+     AT 1798
+     Reverse 
+     speed @CUP
+     ON COUPLE
+     STOP
+     ON STOP
+     Forward 
+     speed @FMED
+     AT 334
+     STOP
+     ON STOP
+     throw 1570 0
+     throw 1588 0
+     Reverse 
+     speed @FMED
+     AT 376
+     Reverse 
+     speed @FSLO
+     AT 2054
+     Reverse 
+     speed @CUP
+     ON COUPLE
+     STOP
+     ON STOP
+     Forward 
+     speed @FMED
+     AT 79
+     STOP
+     ON STOP
+     throw 78 0
+     throw 967 1
+     throw 148 1
+     throw 766 1
+     Reverse 
+     speed @FMED
+     AT 598
+     STOP
+     ON STOP
+     CALL BBF_DropAllCars 2
+     speed @FMED
+     AT 147
+     STOP
+     ON STOP
+     throw 148 1
+     throw 766 0
+     throw 123 1
+     throw 180 1
+     Reverse 
+     speed @FSLO
+     * END
+
+
+

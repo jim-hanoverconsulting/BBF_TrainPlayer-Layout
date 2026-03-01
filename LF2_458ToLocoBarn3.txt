@@ -1,0 +1,13 @@
+TRAIN LF2
+* From Junction 458 on the FYREVERSE track
+FORWARD
+SPEED @FSLO
+THROW 816 1
+THROW 717 2
+THROW 76 0
+throw 1018 0
+throw 259 0
+throw 1060 1
+AT 512
+STOP
+SET LF2Active 0

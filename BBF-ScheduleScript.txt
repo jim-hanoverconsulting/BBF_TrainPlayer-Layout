@@ -1,0 +1,3 @@
+GoTrain-1 Eastbound departs Fairport at 6:00
+GoTrain-2 Westbound departs Fairport at 6:03
+HF1 follows GoTrain-1 at 6:10 (trains must be at least 15 minutes apart during mainline travel.)

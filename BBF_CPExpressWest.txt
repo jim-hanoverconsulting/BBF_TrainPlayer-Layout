@@ -1,0 +1,79 @@
+* Script 7 on train 10 'West InterCity Express' car ED27
+* Created Monday,December 23,2024,10:37 AM
+* Test to run a CP Express Passenger from the Fairport Track 3
+* Requires a full trip around the layout.
+* through West Junction to the InterCity westbound track (RHT).
+* AT 8:01
+// TRAIN is CPEXPRESS
+F @PMED
+AT 1142
+* To North Junction via the Reversing Loop
+CALL Setroute "822 0,951 0,1319 0,1316 0,129 1"
+AT 1000
+CALL Setroute "776 1,1047 0"
+AT 628
+* To the E to W Reversing then RHT thru 24 to InterCity
+CALL Setroute "4 1,24 0"
+AT 1103
+* merge to single track
+CALL Setroute "35 1"
+AT 19
+* Merge to InterCicty main Westbound RHT (inside track)
+CALL Setroute "14 1,13 0,855 0"
+AT 538
+* SX5 thru the Georgetown station on the inside track
+CALL Setroute "855 0"
+AT 356
+*SX6 _SX7 Milton Station
+CALL Setroute "756 0,1178 0"
+* Up the curve to Brampton Station
+* Brampton Station inside track is labled as BSTEast because GoTrains go this way
+AT 1038
+* SX8_SX9_this is the last statement to execute in the Schedule Windows
+CALL Setroute "937 0,936 0"
+AT 1049
+*SX10_SX11
+CALL Setroute "1075 0,1161 0"
+AT 963
+* InterCity main_Merge to single track and back to North Junction
+CALL Setroute "908 0"
+AT 28
+* Merge to single track
+CALL Setroute "4 0"
+AT 357
+* thru to Brighton
+CALL Setroute "1047 0,776 0"
+AT 868
+* thru Brighton RHT
+CALL Setroute "890 0,944 0,1251 0,917 1,65 0"
+AT 1116
+F @PSLO
+* To passenger tracks RHT
+CALL Setroute "1044 1,217 1,879 0,1015 0"
+AT 576
+STOP
+ON STOP
+* End of script
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

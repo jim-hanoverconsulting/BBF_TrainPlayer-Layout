@@ -1,0 +1,5 @@
+// Script BBF_Coupling on train $x_train
+// The junction is %1 and the direction is %2
+// This code executes without error.
+AT %1;%2 @CUP
+// End of script

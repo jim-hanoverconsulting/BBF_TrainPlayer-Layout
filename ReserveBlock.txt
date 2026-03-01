@@ -1,0 +1,25 @@
+** ReserveBlock,checks to see if the required block variable is clear.
+** If so it is reserved for the specified train.
+**
+** Requires two parameters
+** %1 train (can use literal name,contents of current block or $x_train).
+** %2 block required
+** Example call: CALL reserveblock @currentblock blockreqd
+** 
+** The required block is checked to see if it has been allocated to the current train
+** If it already contains another train ID it is checked every two seconds until it is clear
+** Once clear it is reserved by allocating the current train name to the block variable.
+**
+** Note block variables are cleared by Junction Actions as trains exit the block
+** requires >>  Let blockvar = clear
+** _______________________
+  WHILE (%2 <> %1)
+     AFTER 0:0:02
+     IF (%2 = "clear")
+        SET %2 %1
+     ENDIF
+  ENDWHILE
+  AFTER 0:0:01
+** _______________________
+** End of Script reserveblock
+** Richard Fletcher,October 2014

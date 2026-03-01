@@ -1,0 +1,32 @@
+** FollowRoute is a Script which controls a train over a set route through several switches.
+** It works in a similar fashion to SetRoute,in that it refers only to the route of the scripted train,
+** but unlike SetRoute each switch ahead is only set as the train reaches the preceding switch.
+** This Script requires three arguments:
+** %1 is a string of switch numbers and settings in the format "156 0,234 1,262 0,54 1"
+** %2 is the direction of travel,either F for Forward or R for Reverse or T to toggle current direction.
+** %3 is the required speed of travel through the set route. 
+**
+** Example call: CALL FollowRoute "156 0,234 1,262 0,54 1" F 25
+** Note 1. if a change of speed is required on route then two separate calls should be made,one for each segment.
+** Note 2. To delay throwing the next switch you can insert an instruction to throw any preceding track junction to 0 even if it is not a switch.
+** -------------------------
+   local route,token,position,switch,train
+   let train = $x_train
+   let route = %1
+   let $x_train(@train,direction) = %2
+   speed %3
+   while (1 = 1)
+      let token = $string(@route,NextToken,",")
+      if (token = EOL);break;endif
+      let switch = $string(@token,nexttoken," ")
+      let $x_train(@train,next) = @switch
+      let position = $string(@token,nexttoken," ")
+      throw @switch @position
+      ** Wait to reach thrown switch before throwing the next switch
+      at $x_train(@train,next)
+   endwhile
+** When the final switch on the route is set the Script terminates.
+** A Junction Action at the destination should be used to stop the train.
+** -------------------------
+** End of Script FollowRoute
+** Richard Fletcher,November 2014,updated January 2016.

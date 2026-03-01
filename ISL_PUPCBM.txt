@@ -1,0 +1,148 @@
+TRAIN FURX2
+ECHO $rrclock Starting pickups
+// Script to pickup loaded cars from Canada Building Materials (CBM)  to Industrial Yard
+ECHO $rrclock FURX2 move from Engine Shed to Jxn 53
+ECHO $rrclock FURX2 ECHO $rrclock FURX2 Go FORWARD from Engine Shed to Junction 53
+      SET ISLActive 1
+      FORWARD
+      SPEED @FMED
+ECHO $rrclock FURX2 Set the switches to Junction 53
+      THROW 180 1
+      THROW 123 1
+      THROW 766 0
+      THROW 148 1
+      THROW 967 1
+      THROW 78 0
+      AT 53
+      STOP
+      ON STOP
+ECHO $rrclock FURX2 move from Jxn 53 to CBM track 2 and couple to cars
+ECHO $rrclock FURX2 Set the switches to CBM - shorter train first   
+     CALL Setroute "78 1,400 1,178 0,318 1,236 0,40 1,618 0"
+     THROW 78 1
+     THROW 400 1
+     THROW 178 0
+     THROW 318 1
+     THROW 236 0
+     THROW 40 1
+     THROW 618 0
+     REVERSE 
+     SPEED @FMED
+     AT 644
+     R @CUP
+     ON COUPLE
+     STOP
+     ON STOP
+ECHO $rrclock FURX2 moving from CBM track 2 to jxn 505
+Forward 
+speed @FMED
+AT 505
+STOP
+ON STOP
+Throw 40 0
+Reverse 
+speed @FMED
+AT 319
+Reverse 
+speed @CUP
+ON COUPLE
+STOP
+ON STOP
+ECHO $rrclock FURX2 move from CBM track 1 to Jxn 53
+THROW 236 0
+THROW 318 1
+THROW 178 0
+THROW 400 1
+THROW 78 1
+FORWARD 
+SPEED @FMED
+AT 79
+STOP
+ON STOP
+ECHO $rrclock FURX2 move reverse from Jxn 79 to IY2 and uncouple
+THROW 78 0
+THROW 967 1
+THROW 148 1
+THROW 766 1
+THROW 123 0
+REVERSE 
+SPEED @FMED
+AT 598
+STOP
+ON STOP
+CALL BBF_DropAllCars 2
+ECHO $rrclock FURX2 move from IY2 to Jxna 53
+FORWARD 
+SPEED @FMED
+AT 53
+STOP
+ON STOP
+ECHO $rrclock FURX2 moving from Jxn 53 to CPL track 1 and couple to cars
+THROW 78 1
+THROW 400 1
+THROW 178 0
+THROW 318 0
+THROW 323 0
+THROW 297 0
+REVERSE
+SPEED @FMED
+AT 784
+REVERSE
+SPEED @CUP
+ON COUPLE
+STOP
+ON STOP
+ECHO $rrclock FURX2 moving from CPL track 1 to jxn 544 
+FORWARD
+SPEED @FMED
+AT 544
+STOP
+ON STOP
+Throw 297 1
+ECHO $rrclock FURX2 moving from jxn 544 to CPL Track 2 and couple to cars
+REVERSE
+SPEED @FMED
+AT 298
+REVERSE
+SPEED @CUP
+ON COUPLE
+STOP
+ON STOP
+ECHO $rrclock FURX2 Moving from CPL track 2 to Jxn 53
+THROW 323 0 
+THROW 318 0
+THROW 178 0
+THROW 400 1
+THROW 78 1
+FORWARD
+SPEED @FMED
+AT 79
+STOP
+ON STOP
+ECHO $rrclock FURX2 moving from Jxn 79 to IY3 and uncouple
+CALL Setroute "78 0,967 1,148 0"
+THROW 78 0
+THROW 967 1
+THROW 148 0
+REVERSE
+SPEED @FMED
+AT 681
+STOP
+ON STOP
+CALL BBF_DropAllCars 2
+FORWARD
+SPEED @FMED
+ECHO $rrclock FURX2 moving from IY3 to Jxn 53
+AT 53
+STOP
+ON STOP
+ECHO $rrclock FURX2 moving from Jxn 53 to Engine Shed
+THROW 78 0
+THROW 967 1
+THROW 148 1
+THROW 766 0
+THROW 123 1
+THROW 180 1
+REVERSE
+SPEED @FMED
+echo FURX2_pup_cbm completed.

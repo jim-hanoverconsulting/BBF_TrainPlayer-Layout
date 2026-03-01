@@ -1,0 +1,61 @@
+ECHO $rrclock LF2 starting.
+TRAIN LF2
+SET LF2Active 1
+CALL BBF_OCCUPANCY FY2
+IF (@TrainFound = 0)
+	ECHO "No train found on FY2, ending LF2 script"
+ELSE
+  ECHO $rrclock There is a train with @carcount cars on FY2
+  CALL LF2_To62
+  ECHO $rrclock LF2 coupling to train on FY2
+  CALL LF2_ToFY2
+  CALL LF2_FY2ToIY4
+  CALL LF2_ToIYReverse
+  ECHO $rrclock LF2 returning to FY1 and checking for another train.
+  CALL LF2_ToFY1 
+ENDIF
+
+TRAIN LF2
+  CALL BBF_OCCUPANCY FY2
+  IF (@TrainFound = 0)
+    ECHO "No second train found on FY2, continuing LF2 script"
+  ELSE
+    ECHO $rrclock There is a train with @carcount cars on FY2;
+    * the loco could be at the FYREVERSE turn when it does this check, so it needs
+    * a different script to take it to JXN 62.
+    CALL LF2_ToFY2
+    CALL LF2_FY2ToIY5
+    CALL LF2_ToIYReverse
+    CALL LF2_ToFY1 
+  ENDIF
+
+ECHO Check FY2 again for another train
+  CALL BBF_OCCUPANCY FY2
+  IF (@TrainFound = 0)
+    ECHO "No third train found on FY2, continuing LF2 script"
+  ELSE
+    ECHO $rrclock There is a train with @carcount cars on FY2
+    TRAIN LF2
+    CALL LF2_ToFY2
+    CALL LF2_FY2ToIY4
+    CALL LF2_ToIYReverse
+    CALL LF2_ToFY1 
+  ENDIF
+  
+ECHO Check FY2 again for another train
+  CALL BBF_OCCUPANCY FY2
+  IF (@TrainFound = 0)
+    ECHO "No fourth train found on FY2, ending LF2 script"
+  ELSE
+    ECHO $rrclock There is a train with @carcount cars on FY2
+    TRAIN LF2
+    CALL LF2_ToFY2
+    ECHO HF1ST = @HF1ST
+    ECHO SW2ST = @SW2ST 
+    ECHO LF2ST = @LF2ST 
+    ECHO ISLST = @ISLST
+    CALL LF2_FY2ToIY5
+    CALL LF2_ToIYReverse
+    CALL LF2_ToFY1 
+  ENDIF 
+  * If no train found, LF2 remains on track LocoBarn3.

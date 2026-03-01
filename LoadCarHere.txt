@@ -1,0 +1,28 @@
+** LoadCarHere is a Script to load an individual car on the fly as it crosses a specific Junction Action on the track.
+** It can be used for any car type,but is intended mainly for bulk loading hoppers and gondolas passing under a tippler.
+** The trigger in the Junction Action should normally be set to the required AAR code for the type of car to be loaded.
+** If the aar of the car does not match that specified in the Junction Action this Script will not be called.
+** If the car is already loaded it will not be loaded again.
+** The Script uses one argument which is an integer value stating a maximum speed,if this is exceeded the car will not load.
+**
+** Example Call: CALL LoadCarHere 3    
+** This will load the current car with its default load if it is travelling at or less than the stipulated speed.
+** _____________________________
+   local t,c
+   let t = $x_train
+   let c = $x_car
+
+   if ($x_train(@t,speed) <= %1)
+      if ($car(@c,loaded)="0")
+         Load Car @c
+         // $rrclock $x_train @t loading @c
+      endif 
+   endif
+** _____________________________
+** Note $x_train is the train detected as switching this spur
+** and $x_car is the car detected currently under the loader  
+** Control of this train now returns to the calling script
+** Or to the operator if it was driven here without a script
+** _____________________________
+** End of Script LoadCarHere
+** Richard Fletcher,October 2014
